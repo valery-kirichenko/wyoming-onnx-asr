@@ -178,8 +178,9 @@ async def test_dual_model_explicit_english(dual_model_server):
     # Explicitly request English model
     wav_path = _DIR / "harvard.wav"
     text = await transcribe_wav(uri, wav_path, language="en")
+    # The int8 model may transcribe "favorite" with the British spelling "favourite".
     assert (
-        text
+        text.replace("favourite", "favorite")
         == "The stale smell of old beer lingers. It takes heat to bring out the odor. A cold dip restores health and zest. A salt pickle tastes fine with ham. Tacos al pasteur are my favorite. A zestful food is the hot cross bun."
     )
 

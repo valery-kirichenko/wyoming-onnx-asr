@@ -26,7 +26,6 @@ def _resolve_model_path(model_dir: str | None, model_name: str) -> str | None:
 
 
 async def main() -> None:
-
     """Main entry point."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--model-en", help="English model name")
@@ -70,7 +69,6 @@ async def main() -> None:
     multi_model_name = args.model_multilingual
     model_dir = args.model_dir
 
-
     logging.basicConfig(
         level=logging.DEBUG if args.debug else logging.INFO, format=args.log_format
     )
@@ -107,7 +105,6 @@ async def main() -> None:
                 ),
                 installed=True,
                 languages=list(_LANGUAGE_CODES),
-
                 version="0.1",
             )
         )

@@ -5,6 +5,7 @@ import logging
 import os
 import tempfile
 import wave
+from collections.abc import Mapping
 from typing import Optional
 
 import numpy as np
@@ -25,7 +26,7 @@ class NemoAsrEventHandler(AsyncEventHandler):
     def __init__(
         self,
         wyoming_info: Info,
-        models: dict[str, AsrAdapter],
+        models: Mapping[str, AsrAdapter],
         model_lock: asyncio.Lock,
         *args,
         initial_prompt: Optional[str] = None,

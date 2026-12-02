@@ -3,7 +3,7 @@ name = "wyoming-onnx-asr"
 version = "0.5.0"
 description = "Wyoming Server for ONNX ASR"
 readme = "README.md"
-requires-python = ">=3.10.0,<3.14"
+requires-python = ">=3.11.0,<3.14"
 license = { text = "MIT" }
 authors = [
     { name = "Thomas Boby" }
@@ -14,13 +14,13 @@ classifiers = [
     "Intended Audience :: Developers",
     "Topic :: Text Processing :: Linguistic",
     "License :: OSI Approved :: MIT License",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
 ]
 dependencies = [
     "wyoming>=1.5.3",
-    "onnx-asr[hub]==0.10.1",
+    "onnx-asr[hub]",
 
     "soundfile>=0.12.1",
 ]
@@ -56,7 +56,10 @@ dev = [
 check_untyped_defs = true
 disallow_untyped_defs = true
 
+[tool.uv.sources]
+onnx-asr = { git = "https://github.com/istupakov/onnx-asr.git", branch = "main" }
+
 [project.optional-dependencies]
-cpu = ["onnx-asr[cpu]>=0.6"]
+cpu = ["onnx-asr[cpu]"]
 gpu = ["onnxruntime-gpu[cuda,cudnn]>=1.22.0"]
 gpu-trt = ["onnxruntime-gpu[cuda,cudnn]~=1.22.0", "tensorrt-cu12-libs==10.9.*"]

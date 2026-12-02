@@ -155,8 +155,9 @@ async def test_kitchen_light(asr_client):
     async for client in asr_client:  # Use async for to get the client
         wav_path = _DIR / "harvard.wav"
         text = await transcribe_wav(client, wav_path)
+        # The int8 model may transcribe "favorite" with the British spelling "favourite".
         assert (
-            text
+            text.replace("favourite", "favorite")
             == "The stale smell of old beer lingers. It takes heat to bring out the odor. A cold dip restores health and zest. A salt pickle tastes fine with ham. Tacos al pasteur are my favorite. A zestful food is the hot cross bun."
         )
         break  # Only process the first (and only) yielded value
